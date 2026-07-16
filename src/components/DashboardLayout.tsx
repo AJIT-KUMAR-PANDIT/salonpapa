@@ -13,7 +13,7 @@ import {
   Menu
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import salonpapaLogo from '@assets/salonpapa.logo_1784239895726.png';
+
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
@@ -38,7 +38,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-white border-r border-border">
       <div className="p-6 flex items-center gap-3">
-        <img src={salonpapaLogo} alt="SalonPapa" className="w-8 h-8 object-contain" />
+        <img src="/favicon.svg" alt="SalonPapa" className="w-8 h-8 object-contain" />
         <span className="font-display font-bold text-xl tracking-tight text-foreground">
           SalonPapa <span className="text-primary text-sm font-medium ml-1 bg-primary/10 px-2 py-0.5 rounded-full">Partner</span>
         </span>
@@ -76,7 +76,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       {/* Mobile Header */}
       <header className="md:hidden flex items-center justify-between p-4 bg-white border-b border-border sticky top-0 z-40">
         <div className="flex items-center gap-2">
-          <img src={salonpapaLogo} alt="Logo" className="w-7 h-7 object-contain" />
+          <img src="/favicon.svg" alt="Logo" className="w-7 h-7 object-contain" />
           <span className="font-display font-bold text-lg">Partner</span>
         </div>
         

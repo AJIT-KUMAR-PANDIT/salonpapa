@@ -10,7 +10,7 @@ import {
   LogOut
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import salonpapaLogo from '@assets/salonpapa.logo_1784239895726.png';
+
 import { Button } from '@/components/ui/button';
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -35,7 +35,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       <aside className="w-64 h-screen sticky top-0 shrink-0 bg-[#111827] text-white flex flex-col">
         <div className="p-6 flex items-center gap-3 border-b border-gray-800">
           <div className="bg-white p-1 rounded-lg">
-            <img src={salonpapaLogo} alt="SalonPapa" className="w-6 h-6 object-contain" />
+            <img src="/favicon.svg" alt="SalonPapa" className="w-6 h-6 object-contain" />
           </div>
           <span className="font-display font-bold text-lg tracking-tight">
             SalonPapa <span className="text-gray-400 text-xs font-normal">Super</span>
