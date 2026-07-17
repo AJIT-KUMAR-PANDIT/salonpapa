@@ -21,7 +21,12 @@ export function CustomerLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="bg-muted/30 min-h-[100dvh] w-full flex justify-center sm:py-4 sm:px-4">
-      <div className="mobile-app-container pb-20 flex flex-col bg-white">
+      <div className="mobile-app-container pb-20 pt-[60px] flex flex-col bg-white">
+        {/* Top Navigation */}
+        <header className="fixed sm:absolute top-0 w-full max-w-[430px] bg-white/90 backdrop-blur-xl border-b border-primary/10 px-6 py-3 flex justify-center items-center z-50 shadow-sm rounded-b-2xl sm:rounded-t-none">
+          <img src="/logo.png" alt="SalonPapa" className="h-8 w-auto object-contain" />
+        </header>
+
         <main className="flex-1 overflow-y-auto no-scrollbar relative">
           {children}
         </main>
