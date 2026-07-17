@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 
 // Layouts
 import { CustomerLayout } from '@/components/CustomerLayout';
@@ -103,13 +103,10 @@ function AdminRouter() {
 }
 
 function AppRouter() {
-  return (
-    <Switch>
-      <Route path="/dashboard/:rest*"><DashboardRouter /></Route>
-      <Route path="/admin/:rest*"><AdminRouter /></Route>
-      <Route path="/:rest*"><CustomerRouter /></Route>
-    </Switch>
-  );
+  const [location] = useLocation();
+  if (location.startsWith('/dashboard')) return <DashboardRouter />;
+  if (location.startsWith('/admin')) return <AdminRouter />;
+  return <CustomerRouter />;
 }
 
 function App() {

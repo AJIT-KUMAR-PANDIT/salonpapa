@@ -18,6 +18,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
+    <div id="error-display" style="color: red; font-family: monospace; white-space: pre-wrap; padding: 20px;"></div>
+    <script>
+      window.addEventListener('error', function(e) {
+        document.getElementById('error-display').textContent += e.message + '\n' + (e.error ? e.error.stack : '') + '\n\n';
+      });
+      window.addEventListener('unhandledrejection', function(e) {
+        document.getElementById('error-display').textContent += 'Unhandled promise rejection: ' + e.reason + '\n\n';
+      });
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
