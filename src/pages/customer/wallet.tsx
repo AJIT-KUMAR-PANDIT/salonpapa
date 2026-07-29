@@ -19,12 +19,14 @@ export default function Wallet() {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-background">
-      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-6 md:pt-8 pb-4 border-b border-border shadow-xs">
-        <h1 className="font-display font-bold text-xl md:text-3xl">Wallet & Rewards</h1>
+    <div className="flex flex-col min-h-full">
+      {/* Page Header */}
+      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-24 md:pt-10 pb-6 border-b border-border shadow-xs">
+        <h1 className="font-display font-bold text-xl md:text-3xl mb-4">Wallet & Rewards</h1>
       </div>
 
-      <div className="px-4 sm:px-6 lg:px-8 py-6 md:py-8 space-y-6 md:space-y-8 flex-1">
+      {/* Content */}
+      <div className="px-4 sm:px-6 lg:px-8 py-6 md:py-8 space-y-6 md:space-y-8 flex-1 max-w-screen-xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           
           {/* Left Column: Card & Coupons */}

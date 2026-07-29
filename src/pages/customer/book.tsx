@@ -34,9 +34,9 @@ export default function BookingFlow() {
   ];
 
   return (
-    <div className="flex flex-col min-h-full bg-background pb-28 md:pb-12">
-      {/* Top Header */}
-      <div className="bg-white sticky top-0 md:relative z-30 border-b border-border px-4 md:px-8 py-4 flex items-center justify-between">
+    <div className="flex flex-col min-h-full">
+      {/* Page Header */}
+      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-24 md:pt-10 pb-4 border-b border-border flex items-center justify-between">
         <Button variant="ghost" size="icon" className="rounded-full" onClick={() => step > 1 ? setStep(step - 1) : history.back()}>
           <ChevronLeft size={24} />
         </Button>
@@ -48,14 +48,14 @@ export default function BookingFlow() {
 
       {/* Progress Bar */}
       <div className="w-full bg-muted h-1">
-        <div 
-          className="bg-primary h-full transition-all duration-300" 
+        <div
+          className="bg-primary h-full transition-all duration-300"
           style={{ width: step === 1 ? '50%' : '100%' }}
         />
       </div>
 
-      {/* Content Container */}
-      <div className="p-4 md:p-8 max-w-5xl mx-auto w-full">
+      {/* Content */}
+      <div className="px-4 sm:px-6 lg:px-8 py-6 md:py-8 max-w-screen-xl mx-auto w-full flex-1">
         {step === 1 && (
           <div className="animate-in fade-in duration-300">
             <h2 className="font-display font-bold text-xl md:text-2xl mb-6">When would you like to visit?</h2>
@@ -180,9 +180,9 @@ export default function BookingFlow() {
       </div>
 
       {/* Footer CTA Bar */}
-      <div className="fixed bottom-0 left-0 right-0 w-full p-4 bg-white/95 backdrop-blur-md border-t border-border z-50 flex justify-center">
-        <div className="max-w-md w-full">
-          <Button 
+      <div className="sticky bottom-0 bg-white/95 backdrop-blur-md border-t border-border px-4 py-3">
+        <div className="max-w-md mx-auto">
+          <Button
             className="w-full h-14 rounded-2xl text-base md:text-lg font-bold shadow-lg shadow-primary/25 bg-gradient-to-r from-primary to-[#9B63FF]"
             disabled={step === 1 && !time}
             onClick={() => step === 1 ? setStep(2) : handleBook()}

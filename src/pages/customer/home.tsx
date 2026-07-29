@@ -33,12 +33,12 @@ export default function Home() {
   const { data: nearbySalons, isLoading: isLoadingNearby } = useListNearbySalons({ lat: 0, lng: 0, radius: 10 });
   
   return (
-    <div className="flex flex-col min-h-full pb-8">
+    <div className="flex flex-col min-h-full">
       {/* Header / Hero Area */}
-      <div className="bg-gradient-to-b from-primary/10 via-primary/5 to-transparent px-4 sm:px-6 lg:px-8 pt-6 md:pt-10 pb-8 md:pb-12 rounded-b-3xl relative overflow-hidden">
+      <div className="bg-gradient-to-b from-primary/10 via-primary/5 to-transparent px-4 sm:px-6 lg:px-8 pt-24 md:pt-10 pb-8 md:pb-12 rounded-b-3xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/30 rounded-full blur-2xl translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
-        
+
         <div className="relative z-10 flex justify-between items-center mb-6 md:hidden">
           <div>
             <p className="text-xs text-muted-foreground flex items-center gap-1 font-medium">
@@ -76,7 +76,7 @@ export default function Home() {
       </div>
 
       {/* Categories */}
-      <div className="px-4 sm:px-6 lg:px-8 mt-6 md:mt-10">
+      <div className="px-4 sm:px-6 lg:px-8 mt-8 md:mt-12">
         <div className="flex justify-between items-end mb-4">
           <h3 className="font-display font-semibold text-lg md:text-xl">Categories</h3>
         </div>

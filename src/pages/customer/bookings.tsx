@@ -35,8 +35,9 @@ export default function Bookings() {
   ];
 
   return (
-    <div className="flex flex-col min-h-full bg-background">
-      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-6 md:pt-8 pb-4 border-b border-border shadow-xs">
+    <div className="flex flex-col min-h-full">
+      {/* Page Header */}
+      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-24 md:pt-10 pb-6 border-b border-border">
         <h1 className="font-display font-bold text-xl md:text-3xl mb-4">My Appointments & Bookings</h1>
         <Tabs defaultValue="upcoming" className="w-full max-w-md">
           <TabsList className="grid w-full grid-cols-3 h-11 bg-muted/50 rounded-xl p-1">
@@ -47,7 +48,8 @@ export default function Bookings() {
         </Tabs>
       </div>
 
-      <div className="px-4 sm:px-6 lg:px-8 py-6 flex-1">
+      {/* Content */}
+      <div className="px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex-1">
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Skeleton className="h-44 w-full rounded-2xl" />

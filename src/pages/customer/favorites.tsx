@@ -1,18 +1,20 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { Heart, Star, MapPin, ChevronLeft } from 'lucide-react';
+import { Heart, Star, MapPin, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useListFavorites } from '@workspace/api-client-react';
 
 export default function Favorites() {
-  const favorites = [
+  const { data: favorites = [], isLoading } = useListFavorites();
+
+  const mockFavorites = [
     {
       id: '1',
       name: 'Luxe Beauty Studio',
       rating: 4.8,
       reviewCount: 124,
       distance: 1.2,
-      address: '123 Market St',
+      address: '123 Market St, SF',
       coverImage: '/attached_assets/generated_images/salon_1.jpg',
       categories: ['Hair', 'Makeup']
     },
@@ -22,65 +24,77 @@ export default function Favorites() {
       rating: 4.9,
       reviewCount: 89,
       distance: 3.5,
-      address: '456 Ocean Ave',
+      address: '456 Ocean Ave, SF',
       coverImage: '/attached_assets/generated_images/salon_3.jpg',
       categories: ['Spa', 'Massage']
     }
   ];
 
   return (
-    <div className="flex flex-col min-h-full bg-background">
-      <div className="bg-white px-4 md:px-8 pt-6 md:pt-8 pb-4 sticky top-0 md:relative z-30 border-b border-border flex items-center gap-4 shadow-xs">
-        <Link href="/">
-          <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0 rounded-full bg-muted/50">
-            <ChevronLeft size={20} />
-          </Button>
-        </Link>
-        <h1 className="font-display font-bold text-xl md:text-3xl">Saved & Favorite Salons</h1>
+    <div className="flex flex-col min-h-full">
+      {/* Page Header */}
+      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-24 md:pt-10 pb-6 border-b border-border">
+        <h1 className="font-display font-bold text-xl md:text-3xl mb-4">Saved & Favorite Salons</h1>
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          {['All', 'Nearby', 'Recently Viewed'].map((filter) => (
+            <span
+              key={filter}
+              className={`px-4 py-2 text-xs md:text-sm font-semibold rounded-full cursor-pointer shrink-0 transition-all ${
+                filter === 'All'
+                  ? 'bg-primary text-white shadow-sm shadow-primary/20'
+                  : 'bg-muted/50 text-muted-foreground hover:bg-muted/80'
+              }`}
+            >
+              {filter}
+            </span>
+          ))}
+        </div>
       </div>
 
-      <div className="p-4 md:p-8 flex-1">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {favorites.map((salon) => (
-            <Link key={salon.id} href={`/salon/${salon.id}`}>
-              <div className="flex gap-4 p-3.5 bg-white border border-border rounded-2xl shadow-xs hover:shadow-md transition-all group">
-                <div className="w-24 md:w-28 h-24 md:h-28 shrink-0 rounded-xl overflow-hidden relative">
-                  <img 
-                    src={salon.coverImage} 
-                    alt={salon.name} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform" 
-                  />
-                  <button className="absolute top-1.5 right-1.5 w-7 h-7 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-xs">
-                    <Heart size={14} className="fill-destructive text-destructive" />
-                  </button>
-                </div>
-                
-                <div className="flex-1 flex flex-col justify-between py-1 overflow-hidden">
-                  <div>
-                    <h4 className="font-semibold text-base md:text-lg truncate group-hover:text-primary transition-colors">{salon.name}</h4>
-                    <p className="text-xs md:text-sm text-muted-foreground flex items-center gap-1 mt-1 truncate">
-                      <MapPin size={13} className="shrink-0 text-primary" />
-                      <span className="truncate">{salon.address} • {salon.distance}km</span>
+      {/* Content */}
+      <div className="px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {(isLoading ? Array(6).fill(0) : (favorites || mockFavorites)).map((salon: any, i: number) => {
+            const isMock = !favorites;
+            const data = isMock ? mockFavorites[i % mockFavorites.length] : salon;
+
+            return (
+              <Link key={isMock ? `skeleton-${i}` : data.id} href={`/salon/${data.id || 'mock-' + i}`}>
+                <div className="bg-white border border-border rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all group">
+                  <div className="relative w-full h-44 rounded-t-2xl overflow-hidden mb-3">
+                    <img
+                      src={data.coverImage || `/attached_assets/generated_images/salon_${(i%6)+1}.jpg`}
+                      alt={data.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1 shadow-xs">
+                      <Star size={12} className="text-[#F5B301] fill-[#F5B301]" />
+                      {data.rating || 4.8}
+                    </div>
+                  </div>
+                  <div className="p-3.5 space-y-2">
+                    <h4 className="font-semibold text-lg truncate group-hover:text-primary transition-colors">{data.name || `Premium Salon ${i+1}`}</h4>
+                    <p className="text-sm text-muted-foreground flex items-center gap-1">
+                      <MapPin size={14} className="shrink-0 text-primary/70" />
+                      <span className="truncate">{data.address || '123 Market St, SF'} • {data.distance || 1.2}km</span>
                     </p>
-                  </div>
-                  
-                  <div className="flex items-center justify-between mt-3 pt-2 border-t border-border/50">
-                    <div className="flex items-center gap-1">
-                      <Star size={14} className="text-[#F5B301] fill-[#F5B301]" />
-                      <span className="font-bold text-sm">{salon.rating}</span>
-                    </div>
-                    <div className="flex gap-1">
-                      {salon.categories.map((c) => (
-                        <span key={c} className="text-[10px] md:text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium">
-                          {c}
-                        </span>
-                      ))}
+                    <div className="flex items-center justify-between pt-2 border-t border-border/60">
+                      <div className="flex gap-1">
+                        {(data.categories || ['Hair', 'Makeup']).slice(0, 2).map((cat: string) => (
+                          <span key={cat} className="text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-medium">
+                            {cat}
+                          </span>
+                        ))}
+                      </div>
+                      <button className="text-muted-foreground hover:text-destructive transition-colors">
+                        <Heart size={16} />
+                      </button>
                     </div>
                   </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>

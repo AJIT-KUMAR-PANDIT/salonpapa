@@ -25,7 +25,7 @@ export function CustomerLayout({ children }: { children: React.ReactNode }) {
     <div className="min-h-[100dvh] w-full bg-muted/30">
       {/* ── Fixed Top Header (all screen sizes) ── */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-b border-primary/10 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 md:h-16">
 
             {/* Left: Logo + Location */}
@@ -95,14 +95,14 @@ export function CustomerLayout({ children }: { children: React.ReactNode }) {
       {/* ── Main content area ── */}
       {/* pt-14 (mobile header) md:pt-16 (desktop header) + pb-20 for mobile bottom nav */}
       <main className="pt-14 md:pt-16 pb-20 md:pb-8 min-h-[100dvh]">
-        <div className="max-w-7xl mx-auto w-full">
+        <div className="max-w-screen-xl mx-auto w-full">
           {children}
         </div>
       </main>
 
       {/* ── Mobile Bottom Navigation (< md) ── */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-primary/10 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
-        <div className="flex justify-around items-center h-16 px-2">
+        <div className="flex justify-around items-center h-16 px-3">
           {navItems.slice(0, 5).map((item) => {
             const active = isRouteActive(item.path);
             const Icon = item.icon;

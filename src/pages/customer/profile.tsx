@@ -22,8 +22,8 @@ export default function Profile() {
   ];
 
   return (
-    <div className="flex flex-col min-h-full bg-background">
-      <div className="bg-gradient-to-b from-primary/10 via-primary/5 to-transparent px-6 md:px-12 pt-8 md:pt-12 pb-8 rounded-b-[40px] relative overflow-hidden">
+    <div className="flex flex-col min-h-full">
+      <div className="bg-gradient-to-b from-primary/10 via-primary/5 to-transparent px-4 sm:px-6 lg:px-8 pt-24 md:pt-10 pb-8 rounded-b-[40px] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
         
         <div className="max-w-3xl mx-auto">
