@@ -120,13 +120,15 @@ export default function BookingDetail() {
         </div>
       </div>
 
-      <div className="fixed bottom-0 w-full max-w-[430px] p-4 bg-white border-t border-border z-50 flex gap-3 pb-safe">
-        <Button variant="outline" className="flex-1 h-14 rounded-2xl font-bold border-destructive text-destructive hover:bg-destructive hover:text-white">
-          Cancel
-        </Button>
-        <Button className="flex-1 h-14 rounded-2xl font-bold shadow-lg shadow-primary/25 bg-gradient-to-r from-primary to-[#9B63FF]">
-          Reschedule
-        </Button>
+      <div className="fixed bottom-0 left-0 right-0 w-full p-4 bg-white/95 backdrop-blur-md border-t border-border z-50 flex justify-center">
+        <div className="max-w-md w-full flex gap-3">
+          <Button variant="outline" className="flex-1 h-12 md:h-14 rounded-2xl font-bold border-destructive text-destructive hover:bg-destructive hover:text-white transition-colors">
+            Cancel
+          </Button>
+          <Button className="flex-1 h-12 md:h-14 rounded-2xl font-bold shadow-lg shadow-primary/25 bg-gradient-to-r from-primary to-[#9B63FF]">
+            Reschedule
+          </Button>
+        </div>
       </div>
     </div>
   );

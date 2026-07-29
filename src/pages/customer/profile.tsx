@@ -5,8 +5,6 @@ import { Button } from '@/components/ui/button';
 import { useGetUserProfile } from '@workspace/api-client-react';
 
 export default function Profile() {
-  // const { data: profile } = useGetUserProfile();
-
   const profile = {
     name: 'Emily Chen',
     email: 'emily.chen@example.com',
@@ -25,42 +23,44 @@ export default function Profile() {
 
   return (
     <div className="flex flex-col min-h-full bg-background">
-      <div className="bg-primary/5 px-6 pt-12 pb-6 rounded-b-[40px] relative">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+      <div className="bg-gradient-to-b from-primary/10 via-primary/5 to-transparent px-6 md:px-12 pt-8 md:pt-12 pb-8 rounded-b-[40px] relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
         
-        <h1 className="font-display font-bold text-2xl mb-6 relative z-10">Profile</h1>
-        
-        <div className="relative z-10 flex items-center gap-5">
-          <div className="relative">
-            <div className="w-20 h-20 rounded-full bg-white shadow-md border-2 border-white overflow-hidden">
-              <img src={profile.photo} alt={profile.name} className="w-full h-full object-cover" />
+        <div className="max-w-3xl mx-auto">
+          <h1 className="font-display font-bold text-2xl md:text-3xl mb-6 relative z-10">Account Profile</h1>
+          
+          <div className="relative z-10 flex items-center gap-6 bg-white/80 backdrop-blur-md p-6 rounded-3xl border border-white/60 shadow-xs">
+            <div className="relative shrink-0">
+              <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white shadow-md border-2 border-white overflow-hidden">
+                <img src={profile.photo} alt={profile.name} className="w-full h-full object-cover" />
+              </div>
+              <button className="absolute bottom-0 right-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center shadow-sm border-2 border-white">
+                <Edit2 size={14} />
+              </button>
             </div>
-            <button className="absolute bottom-0 right-0 w-7 h-7 bg-primary text-white rounded-full flex items-center justify-center shadow-sm border-2 border-white">
-              <Edit2 size={12} />
-            </button>
-          </div>
-          <div>
-            <h2 className="font-display font-bold text-xl">{profile.name}</h2>
-            <p className="text-muted-foreground text-sm">{profile.email}</p>
-            <div className="mt-2 bg-white/60 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1 shadow-sm">
-              <span className="text-primary">{profile.totalBookings}</span> Bookings
+            <div>
+              <h2 className="font-display font-bold text-xl md:text-2xl">{profile.name}</h2>
+              <p className="text-muted-foreground text-sm md:text-base mt-0.5">{profile.email}</p>
+              <div className="mt-3 bg-primary/10 text-primary px-3.5 py-1 rounded-full text-xs md:text-sm font-semibold inline-flex items-center gap-1.5">
+                <span className="font-bold">{profile.totalBookings}</span> Completed Appointments
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="p-6 space-y-8 flex-1">
-        <div className="bg-white border border-border rounded-3xl overflow-hidden shadow-sm">
+      <div className="p-4 md:p-8 space-y-6 max-w-3xl mx-auto w-full flex-1">
+        <div className="bg-white border border-border rounded-3xl overflow-hidden shadow-xs">
           {menuItems.map((item, i) => {
             const Icon = item.icon;
             return (
               <Link key={item.label} href={item.path}>
-                <div className={`p-4 flex items-center justify-between hover:bg-muted/50 transition-colors ${i !== menuItems.length - 1 ? 'border-b border-border' : ''}`}>
+                <div className={`p-4 md:p-5 flex items-center justify-between hover:bg-muted/50 transition-colors ${i !== menuItems.length - 1 ? 'border-b border-border' : ''}`}>
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary">
+                    <div className="w-10 h-10 md:w-11 md:h-11 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                       <Icon size={20} />
                     </div>
-                    <span className="font-medium">{item.label}</span>
+                    <span className="font-semibold text-sm md:text-base">{item.label}</span>
                   </div>
                   <ChevronRight size={20} className="text-muted-foreground" />
                 </div>
@@ -69,13 +69,13 @@ export default function Profile() {
           })}
         </div>
 
-        <Button variant="outline" className="w-full h-14 rounded-2xl font-bold border-destructive text-destructive hover:bg-destructive/5 hover:text-destructive">
+        <Button variant="outline" className="w-full h-14 rounded-2xl font-bold border-destructive text-destructive hover:bg-destructive/5 hover:text-destructive transition-colors">
           <LogOut size={20} className="mr-2" />
-          Log Out
+          Sign Out of Account
         </Button>
         
         <p className="text-center text-muted-foreground text-xs pb-6">
-          SalonPapa App v1.0.0
+          SalonPapa Web & Mobile App v1.0.0
         </p>
       </div>
     </div>
