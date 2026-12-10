@@ -47,6 +47,27 @@ Comprehensive system design for **SalonPapa**, a three-tenant salon booking mark
 | 4 | [Component Architecture](./05-component-architecture.md) | Component tree, page mapping, layouts |
 | 5 | [Implementation Roadmap](./06-implementation-roadmap.md) | Phased plan (P0–P4), Appwrite schema proposal |
 
+### SDLC — Software Development Life Cycle
+| # | Section | What It Covers |
+|---|---------|---------------|
+| 1 | [SDLC Overview & Model Selection](./SDLC.md#2-sdlc-model-selection--rationale) | Agile-Waterfall Hybrid model, tech stack summary, success metrics (LCP/FCP/CLS/TTI targets) |
+| 2 | [Requirements Analysis (Phase 1)](./SDLC.md#3-phase-1--requirements-analysis) | **28 FRs** + **7 NFRs**, scope boundary table, requirements gathering artifacts |
+| 3 | [System Design (Phase 2)](./SDLC.md#4-phase-2--system-design) | Design activities/artifacts, 3 design review gates with participants and outcomes |
+| 4 | [Implementation — 5 Sprints (Phase 3)](./SDLC.md#5-phase-3--implementation-development) | Sprint breakdown (240h total), coding standards, component size limits, import conventions |
+| 5 | [Testing & QA (Phase 4)](./SDLC.md#6-phase-4--testing--qa) | Test pyramid (~98 tests total), E2E paths (5 scenarios), performance targets, 3 QA gates |
+| 6 | [Deployment & Release (Phase 5)](./SDLC.md#7-phase-5--deployment--release) | Environment setup sequence, launch checklist (12 items), release notes template |
+| 7 | [Maintenance & Evolution (Phase 6)](./SDLC.md#8-phase-6--maintenance--evolution) | Support tiers (P0–P3), post-launch roadmap v1.1→v2.1, monitoring/alerting, incident response procedure |
+| 8 | [Timeline & Milestones](./SDLC.md#9-project-timeline--milestones) | Gantt chart (13 weeks), 7 milestones, week-by-week activity breakdown |
+| 9 | [Team Structure & Communication](./SDLC.md#10-resource-allocation--team-structure) | 6-role roster (~700h total), communication plan (6 meetings), tooling stack table |
+| 10 | [Risk Management](./SDLC.md#11-risk-management) | **10 risks** with likelihood/impact/mitigation, risk response matrix |
+| 11 | [Deliverables & Quality Gates](./SDLC.md#12-deliverables-checklist) | **13 documents mapped to phases**, 5 quality gates with entry/exit criteria |
+
+### Deployment
+| # | Document | What It Covers |
+|---|----------|---------------|
+| 1 | [Deployment Guide](./deployment/deployment-guide.md) | Appwrite setup (manual + script), frontend deploy (Vercel/Netlify/Cloudflare/Docker), env config, launch checklist |
+| 2 | [Auto-Setup Script](./deployment/auto_setup_appwrite.py) | Python script that creates all 11 collections + 4 buckets in one command |
+
 ---
 
 ## Quick Reference
@@ -105,7 +126,8 @@ Comprehensive system design for **SalonPapa**, a three-tenant salon booking mark
 | 03-data-model.md | 165 | ERD & entities |
 | 04-api-design.md | 125 | REST endpoints |
 | 05-component-architecture.md | 137 | Component mapping |
-| 06-implementation-roadmap.md | 375 | Phased plan |
+| 06-implementation-roadmap.md | 375 | Phased plan (P0–P4) |
+| SDLC.md | 500+ | Full SDLC (reqs, design, dev, test, deploy, maintenance) |
 
 ---
 
@@ -129,6 +151,6 @@ Comprehensive system design for **SalonPapa**, a three-tenant salon booking mark
 1. **[LLD_Part2.md §7](./LLD_Part2.md#7-testing-strategy)** — test pyramid, E2E paths, component specs, hook mocking patterns
 2. **[02-flow-charts.md](./02-flow-charts.md)** — expected user flows to automate
 
-### For Product Managers
-1. **[HLD.md §6](./HLD.md#6-design-decisions--trade-offs)** — design rationale and trade-offs
-2. **[06-implementation-roadmap.md](./06-implementation-roadmap.md)** — phased delivery plan with effort estimates
+### For Product Managers & Scrum Masters
+1. **[SDLC.md](./SDLC.md)** — complete lifecycle: requirements (28 FRs + 7 NFRs), sprint breakdown, timeline (13 weeks, 7 milestones), team structure (~700h), risk register (10 risks)
+2. **[HLD.md §6](./HLD.md#6-design-decisions--trade-offs)** — design rationale and trade-offs
